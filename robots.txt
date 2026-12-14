@@ -1,2 +1,6 @@
+# The Leinhos L4yer - Indexierung erlaubt (Stand 14.12.2026)
+# Impressum und Datenschutz sind per <meta name="robots"> auf noindex gesetzt.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://the-leinhos-l4yer.pages.dev/sitemap.xml
