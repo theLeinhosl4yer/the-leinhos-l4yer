@@ -22,6 +22,28 @@
       setLanguage('de');
       document.getElementById('year').textContent = new Date().getFullYear();
 
+      /* Rollenwechsel: ab 01.01.2027 (deutsche Zeit) neue Position.
+         Zentrale Stellschraube – Datum hier ändern, HTML bleibt unverändert. */
+      const ROLE_SWITCH_AT = Date.parse('2027-01-01T00:00:00+01:00');
+      let roleStateApplied = null;
+
+      function applyRoleState() {
+        const state = Date.now() >= ROLE_SWITCH_AT ? 'future' : 'current';
+        const stateChanged = roleStateApplied !== null && roleStateApplied !== state;
+        roleStateApplied = state;
+        root.dataset.rolePhase = state;
+        document.querySelectorAll('[data-role-state]').forEach(element => {
+          const active = element.dataset.roleState === state;
+          element.hidden = !active;
+          if (active && stateChanged && element.classList.contains('reveal')) {
+            element.classList.add('visible');
+          }
+        });
+      }
+
+      applyRoleState();
+      window.setInterval(applyRoleState, 60000);
+
       const contactDialog = document.getElementById('contact-dialog');
       const contactForm = document.getElementById('contact-form');
       const formStatus = document.getElementById('form-status');
